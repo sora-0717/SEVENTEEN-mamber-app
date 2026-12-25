@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>SEVENTEEN メンバー紹介</title>
+</head>
+
+<body>
+
+<h1>SEVENTEEN メンバー紹介</h1>
+
+<p>SEVENTEENのメンバー情報を紹介します。</p>
+
+<h2>メンバー一覧</h2>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <th>名前</th>
+    <th>ユニット</th>
+    <th>詳細</th>
+</tr>
+
+<% for (let member of members) { %>
+
+<tr>
+    <td><%= member.id %></td>
+    <td><%= member.name %></td>
+    <td><%= member.unit %></td>
+    <td>
+        <a href="/svt/<%= member.id %>">詳細を見る</a>
+    </td>
+</tr>
+
+<% } %>
+
+</table>
+
+<br>
+
+<a href="/svt/new">メンバーを追加する</a>
+
+</body>
+</html>

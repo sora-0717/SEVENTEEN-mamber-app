@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>メンバー編集</title>
+</head>
+
+<body>
+
+<h1>メンバー情報の編集</h1>
+
+<form action="/svt/<%= member.id %>/update" method="POST">
+
+<p>
+名前：
+<input type="text"
+       name="name"
+       value="<%= member.name %>"
+       required>
+</p>
+
+<p>
+ユニット：
+<select name="unit">
+
+<option value="HIPHOP"
+<%= member.unit === "HIPHOP" ? "selected" : "" %>>
+HIPHOP
+</option>
+
+<option value="VOCAL"
+<%= member.unit === "VOCAL" ? "selected" : "" %>>
+VOCAL
+</option>
+
+<option value="PERFORMANCE"
+<%= member.unit === "PERFORMANCE" ? "selected" : "" %>>
+PERFORMANCE
+</option>
+
+</select>
+</p>
+
+<p>
+生年月日：
+<input type="date"
+       name="birthday"
+       value="<%= member.birthday %>"
+       required>
+</p>
+
+<input type="submit" value="更新する">
+
+</form>
+
+<br>
+
+<a href="/svt">一覧に戻る</a>
+
+</body>
+</html>

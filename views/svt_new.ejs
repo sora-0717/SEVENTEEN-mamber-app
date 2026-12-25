@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>メンバー新規登録</title>
+</head>
+
+<body>
+
+<h1>メンバー新規登録</h1>
+
+<form action="/svt" method="POST">
+
+<p>
+名前：
+<input type="text" name="name" required>
+</p>
+
+<p>
+ユニット：
+<select name="unit">
+    <option value="HIPHOP">HIPHOP</option>
+    <option value="VOCAL">VOCAL</option>
+    <option value="PERFORMANCE">PERFORMANCE</option>
+</select>
+</p>
+
+<p>
+生年月日：
+<input type="date" name="birthday" required>
+</p>
+
+<input type="submit" value="登録する">
+
+</form>
+
+<br>
+
+<a href="/svt">一覧に戻る</a>
+
+</body>
+</html>

@@ -1,0 +1,182 @@
+\documentclass[a4paper,11pt]{jsarticle} \usepackage[dvipdfmx]{graphicx} \usepackage{url} \usepackage{float} \usepackage{array} \title{SEVENTEENメンバー紹介システム\\仕様書} \author{松尾 空} \date{2026年12月25日} \begin{document} \maketitle \tableofcontents \newpage %================================ 
+\section{はじめに} 
+%================================ 
+本課題では，授業で学習したNode.js，Express， EJSおよびREST APIを用いて， Webアプリケーションを開発した． 開発したアプリケーションは， SEVENTEENのメンバー情報を管理する 「SEVENTEENメンバー紹介システム」である． 本システムでは，メンバー情報の一覧表示， 詳細表示，追加，変更，削除を行うことができる． 本仕様書は，開発者向け，管理者向け， 利用者向けの3部で構成する． 
+%================================ 
+\section{開発者向け仕様書} 
+%================================ 
+\subsection{システム概要} 
+本システムは，SEVENTEENのメンバー情報を 管理するWebアプリケーションである． メンバーの名前，所属ユニット， 生年月日を登録し，閲覧や変更を行う． データはJavaScriptの配列で管理し， REST APIによって取得，追加，変更， 削除できるようにした． 
+\subsection{開発環境} 
+開発には以下の技術を使用した． 
+\begin{itemize} 
+\item Node.js 
+\item Express 
+\item EJS 
+\item HTML 
+\item JavaScript 
+\end{itemize} 
+サーバー側の処理にはExpressを使用し， 画面の表示にはEJSを使用した． 
+\subsection{データ構造} 
+メンバー情報は，JavaScriptの members配列で管理する． 各データは以下の4項目で構成する． 
+\begin{table}[H] 
+\centering 
+\caption{メンバーデータの構造} 
+\begin{tabular}{|l|l|} 
+\hline 項目 & 内容 \\ 
+\hline id & 識別番号 \\ 
+\hline name & メンバー名 \\ 
+\hline unit & 所属ユニット \\ 
+\hline birthday & 生年月日 \\ 
+\hline 
+\end{tabular} 
+\end{table} 
+
+初期状態では13人のメンバー情報を 配列に格納している． データベースは使用していないため， サーバーを再起動すると初期状態に戻る． 
+\subsection{ページ構成} 
+本システムは，以下の4画面から構成される． 
+\begin{enumerate} 
+\item メンバー一覧画面 
+
+\item メンバー詳細画面 
+
+\item メンバー新規登録画面 
+
+\item メンバー編集画面 
+\end{enumerate} 
+\subsection{ページ遷移} 
+メンバー一覧画面から詳細画面， 新規登録画面へ移動できる． 詳細画面からは編集画面へ移動できる． また，登録，編集，削除の操作後には， 一覧画面または詳細画面へ戻る． ページ遷移の概要を以下に示す． 
+\begin{figure}[H] 
+\centering 
+\fbox{ \begin{minipage}{0.75\linewidth} 
+\centering 
+
+メンバー一覧画面 
+
+\vspace{2mm} 
+
+$\downarrow$ 詳細を見る 
+
+\vspace{2mm} 
+
+メンバー詳細画面 
+
+\vspace{2mm} 
+
+$\downarrow$ 編集する 
+
+\vspace{2mm} 
+
+メンバー編集画面
+
+ \vspace{3mm} 
+ 
+ メンバー一覧画面 
+ 
+ \vspace{2mm} 
+ 
+ $\downarrow$ メンバーを追加する 
+ 
+ \vspace{2mm} 
+ 
+ メンバー新規登録画面 
+ 
+ \end{minipage} } 
+\caption{ページ遷移図} 
+\label{fig:page_transition} 
+\end{figure}
+\subsection{REST API} 本システムでは，REST APIを用いて メンバー情報を操作する． 使用するHTTPメソッドとリソース名を 表\ref{tab:api}に示す． 
+\begin{table}[H] 
+\centering 
+\caption{REST API一覧} 
+\label{tab:api} 
+\begin{tabular}{|l|l|l|} 
+\hline メソッド & リソース名 & 機能 \\
+ \hline GET & /api/members & 一覧取得 \\ 
+ \hline GET & /api/members/:id & 詳細取得 \\ 
+ \hline POST & /api/members & 新規登録 \\ 
+ \hline PUT & /api/members/:id & 情報変更 \\ 
+ \hline DELETE & /api/members/:id & 削除 \\ 
+ \hline 
+ \end{tabular} 
+ \end{table} REST APIでは，JSON形式でデータを送受信する． 
+ \subsection{各機能の処理} 
+ \subsubsection{一覧表示} members配列に格納されたデータを取得し， EJSを使用して一覧画面に表示する． 
+ \subsubsection{詳細表示} URLで指定されたIDを使用して， 対象となるメンバー情報を検索する． 取得した情報を詳細画面に表示する． 
+ \subsubsection{データ追加} 入力フォームから送信されたデータを取得し， push()を使用してmembers配列に追加する． \subsubsection{データ変更} 指定されたIDのデータを検索し， 入力された内容で更新する．
+  \subsubsection{データ削除} 指定されたIDのデータを検索し， splice()を使用して配列から削除する． %================================ 
+  \section{管理者向け仕様書}
+   %================================ 
+   \subsection{システム概要} 本システムはNode.jsとExpressを使用して 動作するWebアプリケーションである． ローカル環境でサーバーを起動し， Webブラウザからアクセスして利用する．
+    \subsection{インストール方法} 本システムの実行にはNode.jsが必要である． Node.jsをインストールした後， ターミナルでプロジェクトのフォルダに移動する． 必要なライブラリは以下のコマンドで インストールする． 
+    \begin{verbatim} npm install 
+    \end{verbatim} 
+\subsection{起動方法} ターミナルで以下のコマンドを実行する． 
+\begin{verbatim} node svt.js 
+\end{verbatim} サーバー起動後，Webブラウザで 以下のURLにアクセスする． 
+\begin{verbatim} http://localhost:3000/svt 
+\end{verbatim} 
+\subsection{終了方法} サーバーを停止する場合は， 起動中のターミナルでCtrl+Cを押す． 
+\subsection{起動できない場合} 3000番ポートがすでに使用されている場合， サーバーを起動できないことがある． その場合は，3000番ポートを使用している 別のプログラムを停止する． また，必要なライブラリが存在しない場合は， npm installを再度実行する． 
+\subsection{制限事項} 本システムではデータベースを使用せず， JavaScriptの配列でデータを管理している． そのため，サーバーを再起動すると， 追加，変更，削除した内容は失われる． また，ユーザー認証機能は実装していない． %================================ 
+\section{利用者向け仕様書} 
+%================================ 
+\subsection{システム概要} 本システムでは，SEVENTEENのメンバー情報を 閲覧することができる． また，メンバー情報の追加，編集， 削除を行うことができる． 
+\subsection{起動画面} Webブラウザで以下のURLを開く． 
+\begin{verbatim} http://localhost:3000/svt 
+\end{verbatim} メンバー一覧画面が表示される． 
+\subsection{メンバー一覧表示} 
+一覧画面には，メンバーのID， 名前，所属ユニットが表示される． 各メンバーの「詳細を見る」をクリックすると， 詳細画面に移動する． 
+\subsection{メンバー詳細表示} 詳細画面では，以下の情報を確認できる．
+\begin{itemize} \item ID \item メンバー名 \item 所属ユニット \item 生年月日 
+\end{itemize} また，編集画面への移動や， メンバー情報の削除ができる． 
+\subsection{メンバーの追加} 一覧画面の「メンバーを追加する」を クリックする． 新規登録画面で名前，所属ユニット， 生年月日を入力し，「登録する」を押す． 登録後は一覧画面に戻る．
+ \subsection{メンバーの編集} 詳細画面の「編集する」をクリックする． 編集画面で変更したい項目を入力し， 「更新する」を押す． 更新後は詳細画面に戻る．
+ \subsection{メンバーの削除} 詳細画面の「削除する」をクリックする． 確認メッセージが表示されるため， 削除する場合は承認する． 削除後は一覧画面に戻る．
+ %================================ 
+ \section{実行画面} 
+ %================================ 
+ \subsection{メンバー一覧画面} 
+ 図\ref{fig:svt_list}にメンバー一覧画面を示す． 一覧画面では，SEVENTEENの13人のメンバーについて， ID，名前，所属ユニットを表示している． 各メンバーの「詳細を見る」をクリックすると， 詳細画面へ移動できる． 
+ \begin{figure}[H] 
+ \centering 
+ \includegraphics[width=0.45\linewidth]{svt_list.png} 
+ \caption{メンバー一覧画面} 
+ \label{fig:svt_list} 
+ \end{figure} 
+ \subsection{メンバー詳細画面} 
+ 図\ref{fig:svt_detail}にJOSHUAの詳細画面を示す． 詳細画面では，ID，名前，所属ユニット， 生年月日を表示している． また，編集画面への移動や， メンバー情報の削除ができる． 
+ \begin{figure}[H] 
+ \centering 
+ \includegraphics[width=0.45\linewidth]{svt_detail.png} 
+ \caption{メンバー詳細画面} 
+ \label{fig:svt_detail} 
+ \end{figure} 
+ \subsection{メンバー編集画面} 
+ 図\ref{fig:svt_edit}にメンバー編集画面を示す． 編集画面では，登録済みの名前， 所属ユニット，生年月日が入力欄に表示される． 利用者は各項目を変更し， 「更新する」をクリックすることで， メンバー情報を更新できる． 
+ \begin{figure}[H] 
+ \centering 
+ \includegraphics[width=0.45\linewidth]{svt_edit.png} 
+ \caption{メンバー編集画面} 
+ \label{fig:svt_edit} 
+ \end{figure}
+ \subsection{メンバー新規登録画面} 
+ 図\ref{fig:svt_new}にメンバー新規登録画面を示す． 新規登録画面では，メンバーの名前，所属ユニット， 生年月日を入力することができる． 所属ユニットは選択形式となっており， HIPHOP，VOCAL，PERFORMANCEの3種類から選択できる． 必要な情報を入力して「登録する」をクリックすると， 新しいメンバー情報が配列に追加され， メンバー一覧画面へ移動する． \begin{figure}[H] 
+ \centering 
+ \includegraphics[width=0.45\linewidth]{svt_new.png} 
+ \caption{メンバー新規登録画面} 
+ \label{fig:svt_new} 
+ \end{figure}
+  %================================ 
+ \section{動作確認}
+  %================================ 
+  本システムの動作確認を行った． ブラウザからメンバー一覧画面， 詳細画面を表示できることを確認した． また，新規登録，編集，削除の 各機能が正常に動作することを確認した． REST APIについても動作確認を行った． GETメソッドでは，13人のメンバー情報を JSON形式で取得できた． また，IDが3のJOSHUAの情報を 取得できることを確認した． POSTメソッドでは，TESTという名前の データを追加できた． PUTメソッドでは，追加したデータの名前を TEST2に変更できた． DELETEメソッドでは，追加したテストデータを 削除できた． 削除後に同じIDを指定すると， Not foundが返されることを確認した． %================================ 
+  \section{考察} 
+  %================================ 
+  本課題では，授業で学習したExpressとEJSを用いて， SEVENTEENのメンバー紹介システムを開発した． 授業で作成した京葉線システムと同様に， 一覧表示を基本とした構成を採用した． データを配列で管理することで， データベースを使用せずに追加，変更， 削除の機能を実装できた． また，REST APIを使用することで， HTTPメソッドに応じたデータ操作を 実現できた． 一方で，データはメモリ上に保存されるため， サーバーを再起動すると変更内容が失われる． 今後はデータベースを導入することで， データを継続的に保存できると考えられる． %================================ 
+  \section{まとめ} 
+  %================================ 
+  本課題では，SEVENTEENメンバー紹介システムを 開発した． メンバー情報の一覧表示，詳細表示， 追加，変更，削除を実装した． また，REST APIの各機能について 動作確認を行い，正常に動作することを確認した． 本課題を通して，Express，EJS， REST APIを使用したWebアプリケーションの 基本的な仕組みを理解することができた． %================================ 
+  \section{GitHub} 
+  %================================ 
+  本システムのソースコードと仕様書は， GitHubのリポジトリで管理する． リポジトリのURLは，登録後に記載する． \end{document}

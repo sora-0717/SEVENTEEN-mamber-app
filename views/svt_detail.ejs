@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="UTF-8">
+    <title>メンバー詳細</title>
+</head>
+
+<body>
+
+<h1><%= member.name %> の詳細</h1>
+
+<table border="1">
+
+<tr>
+    <th>ID</th>
+    <td><%= member.id %></td>
+</tr>
+
+<tr>
+    <th>名前</th>
+    <td><%= member.name %></td>
+</tr>
+
+<tr>
+    <th>ユニット</th>
+    <td><%= member.unit %></td>
+</tr>
+
+<tr>
+    <th>生年月日</th>
+    <td><%= member.birthday %></td>
+</tr>
+
+</table>
+
+<br>
+
+<a href="/svt/<%= member.id %>/edit">編集する</a>
+
+<br><br>
+
+<form action="/svt/<%= member.id %>/delete"
+      method="POST"
+      onsubmit="return confirm('本当に削除しますか？');">
+
+    <input type="submit" value="削除する">
+
+</form>
+
+<br>
+
+<a href="/svt">一覧に戻る</a>
+
+</body>
+</html>
